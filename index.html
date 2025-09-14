@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Management - Escriva Josemaria</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #fdfcf7;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Hero Section */
+    header {
+      background: #3c2f2f;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      font-family: "Times New Roman", serif;
+      animation: fadeInDown 1s ease;
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.2em;
+      animation: fadeInUp 1s ease;
+    }
+
+    /* Shelves */
+    .shelf {
+      background: white;
+      margin: 60px auto;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      max-width: 900px;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.6s ease;
+    }
+
+    .shelf.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .shelf h2 {
+      margin-top: 0;
+      font-size: 2em;
+      color: #3c2f2f;
+      border-bottom: 2px solid #e2dcdc;
+      padding-bottom: 10px;
+    }
+
+    .shelf p {
+      font-size: 1.1em;
+      margin: 20px 0;
+    }
+
+    .placeholder {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .placeholder img {
+      max-width: 90%;
+      border: 2px dashed #bbb;
+      padding: 10px;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #3c2f2f;
+      color: white;
+      font-size: 0.9em;
+      margin-top: 50px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header>
+    <h1>Knowledge Management</h1>
+    <p>Organizing ideas with Notion, Evernote, and OneNote</p>
+  </header>
+
+  <!-- Notion -->
+  <div class="shelf">
+    <h2>Notion</h2>
+    <p>
+      Proficient in setting up structured workspaces in Notion, from project documentation to knowledge 
+      databases. Skilled in creating templates for tracking goals, tasks, and research notes.
+    </p>
+    <div class="placeholder">
+      <p><strong></strong></p>
+      <img src="Notion.jpeg" alt="Notion screenshot placeholder">
+    </div>
+  </div>
+
+  <!-- Evernote -->
+  <div class="shelf">
+    <h2>Evernote</h2>
+    <p>
+      Experienced in capturing and categorizing notes with Evernote. I use tagging systems, notebooks, and 
+      integrations to manage meeting notes, research clippings, and action lists.
+    </p>
+    <div class="placeholder">
+      <p><strong></strong></p>
+      <img src="Evernote.jpeg" alt="Evernote screenshot placeholder">
+    </div>
+  </div>
+
+  <!-- OneNote -->
+  <div class="shelf">
+    <h2>OneNote</h2>
+    <p>
+      Skilled at organizing content in OneNote for collaborative projects. I create shared notebooks, 
+      embed media, and link notes for efficient cross-referencing and easy retrieval.
+    </p>
+    <div class="placeholder">
+      <p><strong></strong></p>
+      <img src="Onenote.jpeg" alt="OneNote screenshot placeholder">
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Escriva Josemaria. All rights reserved.
+  </footer>
+
+  <script>
+    // Slide-in shelves on scroll
+    const shelves = document.querySelectorAll('.shelf');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      shelves.forEach(shelf => {
+        const shelfTop = shelf.getBoundingClientRect().top;
+        if (shelfTop < triggerBottom) {
+          shelf.classList.add('visible');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
